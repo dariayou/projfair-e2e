@@ -7,6 +7,7 @@ import app.pages.chimitov.CommandListPage;
 import app.pages.director.ProjectReportsPage;
 import app.pages.supervisor.ProjectsListPage;
 import app.pages.supervisor.ProposalListPage;
+import app.pages.supervisor.CreateProjectPage;
 
 public class App {
 
@@ -20,6 +21,9 @@ public class App {
     public ProjectProposalsPage projectProposalsPage;
 
     public CommandListPage commandListPage;
+
+    public CreateProjectPage createProjectPage;
+
     public App() {
 
         mainPage = PageBuilder.buildMainPage();
@@ -27,9 +31,10 @@ public class App {
         proposalListPage = PageBuilder.buildProposalListPage();
         projectsListPage = PageBuilder.buildProjectsListPage();
         projectReportsPage = PageBuilder.buildProjectReportsPage();
-        instituteProposalsPage = PageBuilder.buildInstituteProposalsPage()
+        //instituteProposalsPage = PageBuilder.buildInstituteProposalsPage()
         projectProposalsPage = PageBuilder.buildProjectProposalsPage();
         commandListPage = PageBuilder.buildCommandListPage();
+        createProjectPage = PageBuilder.buildCreateProjectPage();
 
     }
 }

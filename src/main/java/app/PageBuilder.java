@@ -8,6 +8,7 @@ import app.pages.director.ProjectReportsPage;
 import app.pages.supervisor.ProjectsListPage;
 import app.pages.supervisor.ProposalListPage;
 import app.pages.director.InstituteProposalsPage;
+import app.pages.supervisor.CreateProjectPage;
 
 public class PageBuilder {
 
@@ -40,6 +41,10 @@ public class PageBuilder {
     }
     public static CommandListPage buildCommandListPage()  {
         return new CommandListPage("/arm/projects");
+    }
+
+    public static CreateProjectPage buildCreateProjectPage() {
+        return new CreateProjectPage("/profile/project-proposals/create");
     }
 
 }

@@ -39,4 +39,50 @@ public class SupervisorTests extends A_BaseTest {
         app.proposalListPage.rejectionModal.shouldBe();
         app.proposalListPage.rejectionReasonText.shouldBe(visible).shouldNotHave(exactText(""));
     }
+
+    @Test
+    void saveRejectedProposalToDraft() { // Сохранение отклоненной заявки в черновик
+       //app.proposalListPage.open();
+       app.mainPage.dropdownMenu.click();
+       app.mainPage.dropdownMenuRoute.find(exactText("Мои заявки")).click();
+       app.proposalListPage.showRejectionReasonButton.click();
+       app.proposalListPage.rejectionModal.shouldBe();
+       app.proposalListPage.rejectionReasonText.shouldBe(visible).shouldNotHave(exactText(""));
+       app.proposalListPage.saveAsDraftButton.click();
+       app.proposalListPage.rejectionModal.shouldNotBe(visible);
+    }
+
+    @Test
+    void editRejectedProposalAndSubmit() { // Исправление ошибок и повторная отправка заявки
+        //app.proposalListPage.open();
+        app.mainPage.dropdownMenu.click();
+        app.mainPage.dropdownMenuRoute.find(exactText("Мои заявки")).click();
+        app.proposalListPage.showRejectionReasonButton.click();
+        app.proposalListPage.rejectionModal.shouldBe(visible);
+        app.proposalListPage.rejectionReasonText.shouldBe(visible).shouldNotHave(exactText(""));
+        app.proposalListPage.rejectionModal.$("button").findBy(exactText("Закрыть")).click();
+        app.proposalListPage.rejectionModal.shouldNotBe(visible);
+        app.proposalListPage.editProposalButton.click();
+        app.createProjectPage.goalInput.setValue("Исправленная цель после отклонения");
+        app.createProjectPage.submitButton.click();
+        app.createProjectPage.confirmModal.$("button").findBy(exactText("подать заявку")).click();
+        app.createProjectPage.confirmModal.shouldHave(text("Заявка успешно отправлена"));
+    }
+
+    @Test
+    void editRejectedProposalAndSubmitWithError() {  // Исправление ошибок и повторная отправка заявки - альтернативный
+        //app.proposalListPage.open();
+        app.mainPage.dropdownMenu.click();
+        app.mainPage.dropdownMenuRoute.find(exactText("Мои заявки")).click();
+        app.proposalListPage.showRejectionReasonButton.click();
+        app.proposalListPage.rejectionModal.shouldBe(visible);
+        app.proposalListPage.rejectionReasonText.shouldBe(visible).shouldNotHave(exactText(""));
+        app.proposalListPage.rejectionModal.$("button").findBy(exactText("Закрыть")).click();
+        app.proposalListPage.rejectionModal.shouldNotBe(visible);
+        app.proposalListPage.editProposalButton.click();
+        app.createProjectPage.goalInput.clear();
+        app.createProjectPage.submitButton.click();
+        $(".Vue-Toastification__toast--error").shouldBe(visible);
+        $(".Vue-Toastification__toast--error").shouldHave(text("Введите цель проекта"));
+    }
 }
